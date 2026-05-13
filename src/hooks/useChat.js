@@ -10,14 +10,15 @@ export const useChat = () => {
     if (!prompt.trim()) return
 
     const userMessage = { role: 'user', content: prompt }
-    setConversationHistory((prev) => [...prev, userMessage])
+    const updatedHistory = [...conversationHistory, userMessage]
+    setConversationHistory(updatedHistory)
     setLoading(true)
     setError(null)
 
     try {
       const response = await axiosClient.post('/ai/generate', {
         prompt,
-        conversationHistory
+        conversationHistory: updatedHistory
       })
 
       const assistantMessage = { role: 'assistant', content: response.data.response }
